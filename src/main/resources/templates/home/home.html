@@ -1,0 +1,497 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* body {
+            margin-top: 15%;
+        } */
+
+        /*ANIMACIONES*/
+
+
+
+
+
+
+        /* FIN DE ANIMACIONES*/
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .carousel-inner {
+            height: 100%;
+        }
+
+        .carousel-caption {
+            z-index: 10;
+        }
+
+        .carousel .carousel-inner .carousel-item {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .carousel .carousel-inner .carousel-item img {
+            width: calc(33.33% - 10px);
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+
+        .carousel .carousel-inner .carousel-item:last-child img {
+            margin-right: 0;
+        }
+
+        .carousel .carousel-inner .carousel-item .carousel-caption {
+            display: none;
+        }
+
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bsb-hero-5 {
+            margin-top: -160px;
+            height: 55%;
+            background-image: url('/img/banner.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            width: 100%;
+        }
+
+        .description {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            margin-top: -50px;
+        }
+
+        .description p {
+            margin-bottom: 5px;
+        }
+
+
+        .pelicula-image {
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .pelicula-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .highlight-text1 {
+            font-family: 'Arial', sans-serif;
+            font-size: 3em;
+            color: #000000;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(252, 127, 245, 0.5);
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+
+
+        .highlight-text2 {
+            font-family: 'Arial', sans-serif;
+            font-size: 3em;
+            color: #ffffff;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+
+
+        /* Boton */
+
+        .btn1 {
+            --border-color: linear-gradient(-45deg, #ffae00, #7e03aa, #00fffb);
+            --border-width: 0.125em;
+            --curve-size: 0.5em;
+            --blur: 30px;
+            --bg: #080312;
+            --color: #afffff;
+            color: var(--color);
+            cursor: pointer;
+            /* use position: relative; so that BG is only for .btn */
+            position: relative;
+            isolation: isolate;
+            display: inline-grid;
+            place-content: center;
+            padding: 0.5em 1.5em;
+            font-size: 17px;
+            border: 0;
+            text-transform: uppercase;
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.6);
+            clip-path: polygon(
+                    /* Top-left */
+                    0% var(--curve-size),
+                    var(--curve-size) 0,
+                    /* top-right */
+                    100% 0,
+                    100% calc(100% - var(--curve-size)),
+                    /* bottom-right 1 */
+                    calc(100% - var(--curve-size)) 100%,
+                    /* bottom-right 2 */
+                    0 100%);
+            transition: color 250ms;
+        }
+
+        .btn1::after,
+        .btn1::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        .btn1::before {
+            background: var(--border-color);
+            background-size: 300% 300%;
+            animation: move-bg7234 5s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes move-bg7234 {
+            0% {
+                background-position: 31% 0%;
+            }
+
+            50% {
+                background-position: 70% 100%;
+            }
+
+            100% {
+                background-position: 31% 0%;
+            }
+        }
+
+        .btn1::after {
+            background: var(--bg);
+            z-index: -1;
+            clip-path: polygon(
+                    /* Top-left */
+                    var(--border-width) calc(var(--curve-size) + var(--border-width) * 0.5),
+                    calc(var(--curve-size) + var(--border-width) * 0.5) var(--border-width),
+                    /* top-right */
+                    calc(100% - var(--border-width)) var(--border-width),
+                    calc(100% - var(--border-width)) calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+                    /* bottom-right 1 */
+                    calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)) calc(100% - var(--border-width)),
+                    /* bottom-right 2 */
+                    var(--border-width) calc(100% - var(--border-width)));
+            transition: clip-path 500ms;
+        }
+
+        .btn1:where(:hover, :focus)::after {
+            clip-path: polygon(
+                    /* Top-left */
+                    calc(100% - var(--border-width)) calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+                    calc(100% - var(--border-width)) var(--border-width),
+                    /* top-right */
+                    calc(100% - var(--border-width)) var(--border-width),
+                    calc(100% - var(--border-width)) calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+                    /* bottom-right 1 */
+                    calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)) calc(100% - var(--border-width)),
+                    /* bottom-right 2 */
+                    calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)) calc(100% - var(--border-width)));
+            transition: 200ms;
+        }
+
+        .btn1:where(:hover, :focus) {
+            color: #fff4f4;
+        }
+
+        /* FIN DEL boton */
+
+        /* CARROUSELL */
+
+        /* CARROUSELL */
+
+        #slideshow {
+            margin: 0 auto;
+            padding-top: 70px;
+            height: 600px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .slideshow-title {
+            font-family: 'Allerta Stencil';
+            font-size: 62px;
+            margin: 0 auto;
+            text-align: center;
+            margin-top: 25%;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        .sub-heading {
+            padding-top: 50px;
+            font-size: 18px;
+        }
+
+        .sub-heading-two {
+            font-size: 15px;
+        }
+
+        .sub-heading-three {
+            font-size: 13px;
+        }
+
+        .sub-heading-four {
+            font-size: 11px;
+        }
+
+        .sub-heading-five {
+            font-size: 9px;
+        }
+
+        .sub-heading-six {
+            font-size: 7px;
+        }
+
+        .sub-heading-seven {
+            font-size: 5px;
+        }
+
+        .sub-heading-eight {
+            font-size: 3px;
+        }
+
+        .sub-heading-nine {
+            font-size: 1px;
+        }
+
+        .entire-content {
+            margin: auto;
+            width: 190px;
+            perspective: 1000px;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .content-carrousel {
+            width: 100%;
+            position: absolute;
+            float: right;
+            animation: rotar 35s infinite linear;
+            transform-style: preserve-3d;
+        }
+
+        .content-carrousel:hover {
+            animation-play-state: paused;
+            cursor: pointer;
+        }
+
+        .content-carrousel figure {
+            width: 110%;
+            height: 180px;
+            border: 1px solid #3b444b;
+            overflow: hidden;
+            position: absolute;
+        }
+
+        .content-carrousel figure:nth-child(1) {
+            transform: rotateY(0deg) translateZ(300px);
+        }
+
+        .content-carrousel figure:nth-child(2) {
+            transform: rotateY(40deg) translateZ(300px);
+        }
+
+        .content-carrousel figure:nth-child(3) {
+            transform: rotateY(80deg) translateZ(300px);
+        }
+
+        .content-carrousel figure:nth-child(4) {
+            transform: rotateY(120deg) translateZ(300px);
+        }
+
+        .content-carrousel figure:nth-child(5) {
+            transform: rotateY(160deg) translateZ(300px);
+        }
+
+        .content-carrousel figure:nth-child(6) {
+            transform: rotateY(200deg) translateZ(300px);
+        }
+
+        .content-carrousel figure:nth-child(7) {
+            transform: rotateY(240deg) translateZ(300px);
+        }
+
+        .content-carrousel figure:nth-child(8) {
+            transform: rotateY(280deg) translateZ(300px);
+        }
+
+        .content-carrousel figure:nth-child(9) {
+            transform: rotateY(320deg) translateZ(300px);
+        }
+
+        .content-carrousel figure:nth-child(10) {
+            transform: rotateY(360deg) translateZ(300px);
+        }
+
+        .shadow {
+            position: absolute;
+            box-shadow: 0px 0px 20px 0px #000;
+            border-radius: 1px;
+        }
+
+        .content-carrousel img {
+            image-rendering: auto;
+            transition: all 300ms;
+            width: 100%;
+            height: 100%;
+        }
+
+        .content-carrousel img:hover {
+            transform: scale(1.2);
+            transition: all 300ms;
+        }
+
+        @keyframes rotar {
+            from {
+                transform: rotateY(0deg);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-black">
+
+
+    <section class="bsb-hero-5 px-3 bsb-overlay">
+        <div class="container">
+            <div class="row justify-content-md-center align-items-center">
+                <div class="col-12 col-md-11 col-lg-9 col-xl-8 col-xxl-7">
+                    <br><br><br><br><br><br>
+                    <h1 class="display-5 text-white text-center fw-bold mb-2 mt-4 titulo">Bienvenido al Catálogo de
+                        Películas y Juegos</h1>
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                        <button type="button" class="btn bsb-btn-sm btn-outline-light">Registrate para mayor
+                            personalización</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="container">
+        <!-- CARRUSEL -->
+        <section id="slideshow">
+            <div class="entire-content">
+                <div class="content-carrousel">
+                    <figure class="shadow" th:each="pelicula : ${carouselPeliculas}">
+                        <img th:src="@{'/img/peliculas/' + ${pelicula.imagen}}" th:alt="${pelicula.titulo}" />
+                    </figure>
+                </div>
+            </div>
+        </section>
+        <!-- FIN DEL CARRUSEL -->
+        
+        <!-- <div id="myCarousel" class="carousel slide" data-ride="carousel">
+            <div class="carousel-inner">
+                <div th:each="pelicula, iterStat : ${peliculas}" class="carousel-item"
+                    th:classappend="${iterStat.index == 0} ? 'active'">
+                    <img th:src="@{'/img/peliculas/' + ${pelicula.imagen}}" class="d-block" th:alt="${pelicula.titulo}">
+                </div>
+            </div>
+            <a class="carousel-control-prev" href="#myCarousel" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#myCarousel" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div> -->
+
+        <div class="row justify-content-center mb-4 ">
+            <div class="col-md-10">
+                <div class="description text-white justify">
+                    <p>
+                        Explora un universo de entretenimiento sin límites con nuestro catálogo de películas y juegos.
+                        Sumérgete en una experiencia única donde podrás descubrir una amplia selección de emocionantes
+                        títulos que satisfarán todos tus gustos y preferencias. Desde las últimas superproducciones de
+                        Hollywood hasta los clásicos más aclamados por la crítica, nuestro catálogo de películas te
+                        ofrece una variedad infinita de historias cautivadoras, emocionantes aventuras y conmovedoras
+                        narrativas que te transportarán a mundos inimaginables.
+                    </p>
+                    <p>
+                        ¿Prefieres la emoción y la competencia de los videojuegos? ¡No hay problema! Nuestra colección
+                        de juegos incluye desde los éxitos más recientes hasta los juegos de culto, ofreciendo desafíos
+                        para jugadores de todos los niveles y géneros. Desde batallas épicas hasta experiencias
+                        multijugador en línea, encontrarás todo lo que necesitas para satisfacer tu sed de diversión y
+                        aventura.
+                    </p>
+                    <p>
+                        Explora nuestro catálogo, elige tus películas y juegos favoritos, y prepárate para vivir
+                        momentos inolvidables de entretenimiento puro. ¡El universo del cine y los videojuegos te
+                        espera!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-secondary p-4 position-relative"
+            style="text-align: left; border-radius: 2%; box-shadow: #cdbed6 -2px 2px 4px;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1 class="highlight-text1" style="border-radius: 10%; width: 12%;">PELICULAS</h1>
+                <!-- Botón de "Ver más" -->
+                <a href="/pelicula/r" class="btn1">Ver más</a>
+            </div>
+            <div class="row">
+                <div th:each="pelicula, iterStat : ${peliculas}" class="col-md-3"
+                    th:if="${iterStat.index lt cantidadMaximaPeliculas}">
+                    <div class="pelicula-image">
+                        <img th:src="@{'/img/peliculas/' + ${pelicula.imagen}}" alt="Imagen de Película">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="mb-5">
+        </div>
+
+        <div class="bg-primary p-4 position-relative"
+            style="text-align: right; border-radius: 2%; box-shadow: #c5c2c7 2px 2px 4px; ">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <a href="/juego/r" class="btn1">Ver más</a>
+                <h1 class="highlight-text2" style="border-radius: 10%; width: 12%; margin-right: 80px;">JUEGOS</h1>
+            </div>
+            <div class="row">
+                <div th:each="juego, iterStat : ${juegos}" class="col-md-3"
+                    th:if="${iterStat.index lt cantidadMaximaJuegos}">
+                    <div class="juego-image">
+                        <img th:src="@{'/img/juegos/' + ${juego.imagen}}" alt="Imagen de Juego"
+                            style="max-width: 100%; height: auto;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mb-5 ">
+        </div>
+    </div>
+</body>
